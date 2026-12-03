@@ -1,21 +1,33 @@
-# Instacart Market Basket Data Warehouse
+# Instacart Market Basket: Star Schema in Snowflake
 
-An end-to-end data pipeline that loads the Instacart Market Basket dataset
-(~30M order-line rows) into Snowflake, models it as a star schema, and runs
-analytical queries on top of it.
+A hands-on data warehousing project that takes raw grocery-order data from the
+Instacart Market Basket dataset (Kaggle), loads it into Snowflake, models it as a
+star schema, and answers business questions with SQL.
 
-## What it does
-- Loads 5 raw CSV tables (orders, products, aisles, departments, order_products)
-  into Snowflake using a stage, file format and `COPY INTO`
-- Builds a dimensional model: `fact_order_products` plus `dim_users`,
-  `dim_products`, `dim_aisles`, `dim_departments` and `dim_orders`
-- [Transforms and tests the models with dbt]
-- [Uses idempotent `MERGE` loads so the pipeline is safe to re-run]
-- [Orchestrates the daily run with Airflow in Docker]
+**Raw source data in, queryable star schema out.**
+
+## Overview
+The dataset has 5 raw tables. The largest, `order_products`, holds one row for every
+item in every cart ([row count] rows). This project turns those raw tables into a
+dimensional model built for analytics.
+
+## Pipeline
+1. **Load:** CSV files are loaded from cloud storage into Snowflake using a stage,
+   a CSV file format and bulk `COPY INTO` (not row-by-row inserts)
+2. **Model:** the dimensional model is designed before any SQL is written
+3. **Build dimensions:** `dim_users`, `dim_products`, `dim_aisles`,
+   `dim_departments`, `dim_orders`
+4. **Build the fact table:** `fact_order_products`, joined to pull in the keys for
+   every dimension
+5. **Analyse:** run analytical queries on the star schema
 
 ## Data model
-**Grain:** one row per product per order.
-**Measures:** `add_to_cart_order`, `reordered`.
+| | |
+| --- | --- |
+| **Business process** | Grocery orders |
+| **Grain** | One row per product per order |
+| **Measures** | `add_to_cart_order`, `reordered` |
+| **Dimensions** | Users, products, aisles, departments, orders |
 
 ```
 dim_users   dim_products   dim_orders
@@ -25,18 +37,29 @@ dim_users   dim_products   dim_orders
 dim_aisles              dim_departments
 ```
 
-## Tech stack
-Snowflake · SQL · AWS
-
-## Example questions answered
-- Top 5 aisles by reordered products
+## Example analysis
+Every query follows the same pattern: start at the fact table, join the
+dimensions you need, then aggregate.
 - Total products ordered per department
-- Which hours and days of the week have the most orders
-- Users with the most unique products ordered
+- Top 5 aisles by reordered products
+- Average basket activity by day of week
+- Top 10 users by number of unique products ordered
 
-## Key design decisions
-- Declared the grain before building any tables
-- Built dimensions before the fact table
+## Tech stack
+Snowflake · SQL . AWS
 
-## Notes
-No credentials are stored in this repo. Dataset: Instacart Market Basket Analysis (Kaggle).
+## Key decisions
+- **Declared the grain first**, so every row and every `COUNT(*)` has a clear meaning
+- **Built dimensions before the fact table**, because the fact build needs their keys
+- **Used bulk loading** (`COPY INTO`), which suits columnar storage
+
+## Running it yourself
+1. Create a free Snowflake trial account
+2. Download the dataset from Kaggle and upload it to your own stage
+3. Run the SQL scripts in order: load, dimensions, fact, queries
+
+No credentials are stored in this repository.
+
+## Credit
+Based on the Instacart Fact & Dim project from the DataVidhya Associate Data Engineer
+course. Dataset: Instacart Market Basket Analysis (Kaggle).
