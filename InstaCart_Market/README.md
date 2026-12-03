@@ -8,7 +8,7 @@ star schema, and answers business questions with SQL.
 
 ## Overview
 The dataset has 5 raw tables. The largest, `order_products`, holds one row for every
-item in every cart ([row count] rows). This project turns those raw tables into a
+item in every cart. This project turns those raw tables into a
 dimensional model built for analytics.
 
 ## Pipeline
