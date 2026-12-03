@@ -29,4 +29,4 @@ Python, SQL and cloud tools.
 - Document decisions so another engineer can reproduce the work
 
 ## Contact
-https://www.linkedin.com/in/eboselume-enahoro-4703a8200 · Lumecoll2017@gmail.com
+[LinkedIn](https://www.linkedin.com/in/eboselume-enahoro-4703a8200) · [Email](Lumecoll2017@gmail.com)
