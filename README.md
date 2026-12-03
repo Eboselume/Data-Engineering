@@ -14,7 +14,7 @@ Python, SQL and cloud tools.
 
 | Project | What it does | Tools |
 | --- | --- | --- |
-| [Instacart Data Warehouse](link) | Loads ~30M rows into Snowflake and builds a star schema with analytical queries | Snowflake, SQL, [dbt], [Airflow] |
+| [Instacart Data Warehouse](https://github.com/Eboselume/Data-Engineering/tree/main/InstaCart_Market) | Loads ~30M rows into Snowflake and builds a star schema with analytical queries | Snowflake, SQL, [dbt], [Airflow] |
 
 ## Each project includes
 - A README with the problem, architecture diagram and design decisions
