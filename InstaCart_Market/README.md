@@ -26,7 +26,7 @@ dim_aisles              dim_departments
 ```
 
 ## Tech stack
-Snowflake · SQL · [dbt] · [Airflow] · [Docker] · [PySpark] · Python
+Snowflake · SQL · AWS
 
 ## Example questions answered
 - Top 5 aisles by reordered products
@@ -34,20 +34,9 @@ Snowflake · SQL · [dbt] · [Airflow] · [Docker] · [PySpark] · Python
 - Which hours and days of the week have the most orders
 - Users with the most unique products ordered
 
-## Results
-- Rows loaded: [ ]
-- Pipeline run time: [ ]
-- Data quality tests passing: [ ]
-
-## How to run
-1. Create a free Snowflake trial account
-2. Copy `.env.example` to `.env` and add your own credentials (never commit `.env`)
-3. Run `[command]`
-
 ## Key design decisions
 - Declared the grain before building any tables
 - Built dimensions before the fact table
-- [Why you chose MERGE / SCD2 / a given partitioning]
 
 ## Notes
 No credentials are stored in this repo. Dataset: Instacart Market Basket Analysis (Kaggle).
